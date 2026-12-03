@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rotary-navy: #03254c;
+  --color-rotary-navy-mid: #0b2b5a;
+  --color-rotary-blue: #17458f;
+  --color-rotary-blue-dark: #0f326e;
+  --color-rotary-gold: #f7a81b;
+  --color-rotary-gold-hover: #e09511;
+  --color-rotary-gold-soft: #fef6e6;
+  --color-rotary-blue-soft: #ebf0f8;
+  --color-rotary-cream: #fcf8fb;
+  --color-rotary-surface: #f6f3f5;
+  --color-rotary-border: #c3c6d1;
+  --color-rotary-muted: #434750;
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-rotary-cream);
+    color: var(--color-rotary-muted);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  :where(a:any-link, button, input, textarea, select, summary):focus-visible {
+    outline: 3px solid var(--color-rotary-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* Homepage Hero Animations */
+@keyframes rotary-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rotary-fade-scale {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rotary-line-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes rotary-float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-hero-1 {
+  animation: rotary-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
+
+.animate-hero-2 {
+  animation: rotary-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 130ms both;
+}
+
+.animate-hero-3 {
+  animation: rotary-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+}
+
+.animate-hero-4 {
+  animation: rotary-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 310ms both;
+}
+
+.animate-hero-image {
+  animation: rotary-fade-scale 0.75s cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+}
+
+.animate-line-grow {
+  transform-origin: left center;
+  animation: rotary-line-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.animate-float-gentle {
+  animation: rotary-float-slow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
